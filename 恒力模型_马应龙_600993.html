@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恒力模型 · 马应龙(600993) 适用性否决与替代框架</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1a2233;--sub:#5b6472;--line:#e6e9ef;--red:#d64541;--green:#1e9e6a;--blue:#2f6fed;--amber:#d98b1f;--gray:#8a93a3;--purple:#5b3fa8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;}
+  .wrap{max-width:980px;margin:0 auto;padding:30px 20px 60px;}
+  .tag{display:inline-block;font-size:12px;color:var(--blue);background:#eaf1ff;border-radius:20px;padding:3px 12px;margin-bottom:8px;font-weight:600;}
+  h1{font-size:23px;font-weight:700;}
+  .meta{color:var(--sub);font-size:13px;margin:6px 0 20px;}.meta b{color:var(--ink);}
+  .verdict{border-radius:12px;padding:16px 20px;margin-bottom:16px;font-size:14.5px;}
+  .verdict.no{background:linear-gradient(135deg,#fdf2f1,#fffafa);border:1px solid #f2cbc8;border-left:5px solid var(--red);}.verdict.no b{color:var(--red);}
+  .verdict.info{background:linear-gradient(135deg,#eef6ff,#f8fbff);border:1px solid #c9d9f5;border-left:5px solid var(--blue);}.verdict.info b{color:#1c4fa1;}
+  h2{font-size:16px;font-weight:700;margin:26px 0 10px;display:flex;align-items:center;gap:8px;}
+  h2::before{content:"";width:4px;height:15px;background:var(--blue);border-radius:2px;}
+  h2.g::before{background:var(--green);}h2.r::before{background:var(--red);}h2.a::before{background:var(--amber);}h2.p::before{background:var(--purple);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;}
+  .card.gate{background:linear-gradient(135deg,#f0f7ff,#fbfdff);border-color:#bcd4f5;}
+  .card h3{font-size:14.5px;margin-bottom:8px;}
+  .card p{font-size:13.5px;color:var(--sub);margin:7px 0;}
+  .card p b,.card li b,.card td b{color:var(--ink);}
+  .card ul,.card ol{margin:6px 0 6px 20px;font-size:13.5px;color:var(--sub);}
+  .card li{margin:5px 0;}
+  .stepno{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:1px 9px;font-size:12px;margin-right:8px;vertical-align:2px;}
+  .stepno.g0{background:var(--green);}.stepno.core{background:var(--purple);}
+  .small{font-size:12px;color:var(--gray);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{background:#f2f5fa;color:var(--sub);padding:8px 9px;font-weight:600;font-size:12.5px;white-space:nowrap;}
+  td{padding:8px 9px;text-align:center;border-top:1px solid var(--line);}
+  td.l,th.l{text-align:left;}
+  .hl{background:#eaf6f0;font-weight:700;}.num{font-variant-numeric:tabular-nums;font-weight:700;}
+  .up{color:var(--green);font-weight:700;}.down{color:var(--red);font-weight:700;}
+  .formula{background:#f4f2fc;border:1px solid #d8d0f0;border-radius:10px;padding:14px 18px;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums;}
+  .formula b{color:var(--purple);}
+  .flash{background:#fff8e8;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:10px;}.flash b{color:#9a6b12;}
+  .danger{background:#fdf2f1;border:1px solid #f2cbc8;border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:10px;}.danger b{color:var(--red);}
+  .foot{margin-top:26px;padding:14px 18px;background:#fff6f0;border:1px solid #f5dcc8;border-radius:10px;font-size:12px;color:#8a5a2b;}
+  @media (max-width:680px){table{font-size:12px;}th,td{padding:6px 5px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">恒力模型 · 实案应用 03</span>
+  <h1>马应龙 600993 · Gate 0 明确否决</h1>
+  <p class="meta">分析日期 <b>2026-11-08</b>｜价格基准 <b>2026-11-06 收盘 25.05 元</b>｜财务基准 <b>2026 三季报（10/29 披露）</b><br>
+  模型版本 <b>恒力模型 v1.0</b>｜本报告为方法论演示，非投资建议</p>
+
+  <div class="verdict no">
+    <b>Gate 0 结论：不适用，应更换估值框架。</b><br>
+    六道硬门槛中<b>第 1 项（净资产以生产性资产为主）与第 3 项（盈利有周期性、存在可回归中枢）明确不通过</b>，第 2、6 项部分不通过；触发识别也不成立（PE 17.4 倍、PB 2.35 倍，恒等式自洽，无背离）。<br>
+    马应龙是一家<b>低杠杆、无周期、账面净资产以类现金资产为主、ROE 稳定在 11–13% 的品牌消费型中药企业</b>。恒力模型的整套 machinery——跨周期均值利润、ROE 衰减路径、稳态 ROE 久期——在这里全部失去对象。<b>强行套用会系统性地把"增长率折价"误读成"ROE 久期折价"。</b>
+  </div>
+
+  <div class="verdict info">
+    <b>本报告的价值不在给出目标价，而在演示 Gate 0 如何拦下一次误用。</b>模型最重要的能力，有时是<b>说"这把尺不该用在这里"</b>。下文给出：六门槛逐条判定 → 强行套用会错在哪（含数值演示）→ 应当改用的框架 → 仍然可以借用的两个零件。
+  </div>
+
+  <h2>数据快照</h2>
+  <div class="card">
+    <table>
+      <tr><th class="l">项目</th><th>数值</th><th class="l">来源 / 口径</th></tr>
+      <tr><td class="l">收盘价 / 总市值 / 总股本</td><td class="num">25.05 元 / 108.0 亿 / 4.311 亿股</td><td class="l">中国证券网 11/06；股数由净资产 ÷ 每股净资产反算</td></tr>
+      <tr><td class="l">归母净资产 / 每股净资产</td><td class="num">45.92 亿 / 10.6527 元</td><td class="l">2026 三季报</td></tr>
+      <tr><td class="l">PB / PE(TTM)</td><td class="num">2.35 / 17.25–17.43</td><td class="l">腾讯自选股、中证网 10/29 口径</td></tr>
+      <tr><td class="l">2026 前三季营收 / 归母净利</td><td class="num">29.61 亿（+4.36%）/ 5.14 亿（+2.66%）</td><td class="l">三季报</td></tr>
+      <tr><td class="l">扣非净利 / 毛利率 / 净利率</td><td class="num">4.84 亿 / 45.75%（−3.33pct）/ 18.04%</td><td class="l">Q3 单季毛利率 43.38%（−4.62pct）</td></tr>
+      <tr><td class="l">加权 ROE / ROIC</td><td class="num">11.34%（−0.51pct）/ 11.21%</td><td class="l">三季报；TTM ROE 约 13.2%</td></tr>
+      <tr><td class="l">资产负债率</td><td class="num">16.37%</td><td class="l"><b>权益乘数约 1.20，几乎无杠杆</b></td></tr>
+      <tr class="hl"><td class="l">货币资金 / 类现金资产</td><td class="num">5.57 亿（−73.31%）/ 约 34.1 亿</td><td class="l">货币资金大减、交易性金融资产 +263.96%；类现金约 34.1 亿为<b>第三方推算（9 月口径）</b>，占市值约 32%</td></tr>
+      <tr><td class="l">商誉 / 分红率 / 股息率</td><td class="num">0.23 亿 / 51.89% / 2.79%</td><td class="l">第三方尽调（2025 年报）、腾讯自选股 11/06</td></tr>
+      <tr><td class="l">业务构成</td><td class="num">医药工业 61.9% / 商业 29.2% / 医疗服务 10.6%</td><td class="l">2026 中报；治痔类占营收 44.15%，肛肠药品零售市占率约 48%</td></tr>
+      <tr><td class="l">净利序列（亿元）</td><td class="num">4.43 / 5.28 / 5.81 / 前三季 5.14</td><td class="l">2023 / 2024 / 2025 / 2026Q1-3，<b>逐年稳定增长，无周期</b></td></tr>
+      <tr><td class="l">PE 历史位置</td><td class="num">当前 17.39；近 10 年分位 0.8%</td><td class="l">亿牛网；历史均值 29.68、最低 15.97、2026 区间 16.25–21.61</td></tr>
+      <tr><td class="l">同业 (PE / PB / ROE)</td><td class="num">华润三九 13.38/1.91/9.46%；云南白药 18.79/2.43/11.79%；东阿阿胶 18.01/3.31/12.73%；片仔癀 62.00/5.77/8.73%</td><td class="l">东财 11/06；中药行业平均 ROE 4.11%</td></tr>
+    </table>
+  </div>
+
+  <h2 class="g">Gate 0 · 适用性与地基审查</h2>
+  <div class="card gate">
+    <h3><span class="stepno g0">0.1</span>触发识别：不成立</h3>
+    <div class="formula"><b>PB ÷ PE = 2.35 ÷ 17.4 = 13.5% ≈ TTM ROE</b>　→　恒等式自洽，无背离</div>
+    <p>PE 17.4 倍、PB 2.35 倍，ROE 约 13%——三个数彼此匹配，市场没有给出互相矛盾的信号。ROE 虽在中药板块里排前列（行业均值 4.11%），但绝对水平不足以让 PE 与 PB 分裂。<b>不存在需要模型消解的伪争论。</b></p>
+  </div>
+  <div class="card gate">
+    <h3><span class="stepno g0">0.2</span>六道硬门槛逐条判定</h3>
+    <table>
+      <tr><th class="l">#</th><th class="l">门槛</th><th>判定</th><th class="l">依据与后果</th></tr>
+      <tr class="hl"><td>1</td><td class="l">净资产以有形生产性资产为主</td><td class="down">不通过</td><td class="l">类现金约 34.1 亿 / 归母净资产 45.92 亿 ≈ <b>74%</b>；B₀ 主要是金融资产，且品牌价值（治痔单品、48% 市占率）根本不在账面净资产里 → <b>模型的锚失真</b></td></tr>
+      <tr><td>2</td><td class="l">ROE 为正、显著高于同业、可分解</td><td class="a" style="color:var(--amber);font-weight:700">部分</td><td class="l">ROE 11.34%（前三季）/ TTM 约 13%，可分解（净利率 18% × 周转 ~0.72 × 乘数 1.20），但<b>不构成"异常高 ROE 久期"问题</b></td></tr>
+      <tr class="hl"><td>3</td><td class="l">盈利有周期性与可回归中枢</td><td class="down">不通过</td><td class="l">2023→2026 净利 4.43 / 5.28 / 5.81 / ~6 亿，稳定低增长；<b>无周期峰值、无跨周期均值概念</b></td></tr>
+      <tr><td>4</td><td class="l">非金融 / 非杠杆经营型</td><td class="up">通过</td><td class="l">品牌中药制造，资产负债率 16.37%</td></tr>
+      <tr><td>5</td><td class="l">净资产口径连续可比</td><td class="up">通过</td><td class="l">无重组；但资产内部结构剧变（现金转理财）</td></tr>
+      <tr><td>6</td><td class="l">COE 可估、稳态年份可定义</td><td class="a" style="color:var(--amber);font-weight:700">部分</td><td class="l">COE 可估（低 β），但<b>"稳态年份"概念不适用</b>——公司本就处在稳态，没有"从高 ROE 衰减到稳态"的路径</td></tr>
+    </table>
+    <p><b>处置</b>：第 1、3 项为硬失败，且失败原因<b>不可通过口径重建修复</b>（不是像英科那样可剥离的理财盘——这里剥离后剩下的账面净资产只有约 11.8 亿，而真实价值在表外品牌）。<b>判定：不适用，换模型。</b></p>
+  </div>
+  <div class="card gate">
+    <h3><span class="stepno g0">0.3</span>地基审查：真正的矛盾是什么</h3>
+    <ul>
+      <li><b>量价拆解在这里要换形式</b>：不是"价格指数 × 交付量"，而是"<b>品类渗透率 × 提价能力 × 渠道结构</b>"</li>
+      <li><b>估值折价的原因是增长，不是 ROE 久期</b>：PE 17.4 倍处近 10 年 0.8% 分位、低于同业中位 22.17 与板块 27.85；TTM 净利仍在增长而股价 2026 年跌约 18.9%。市场不信的是「3–4% 的营收增速能否提上去」，不是「13% 的 ROE 能撑几年」</li>
+      <li><b>可观测变量</b>：治痔类单品增速（占营收 44%）、大健康新品（湿巾 +70%、眼霜 +30% 级）、医药商业 −7.38% 与医疗服务 −6.92% 的收缩、毛利率连续下滑（前三季 −3.33pct、Q3 −4.62pct）、2026H1 应收账款 +65.41%</li>
+      <li><b>治理变量</b>：董事会延迟换届超一年、总经理年内离任——这类风险不在任何估值公式里，但会直接影响折价率</li>
+    </ul>
+    <p><b>依赖声明</b>：任何对马应龙的估值，前提都是「品牌单品的定价权不被侵蚀 + 低增长能被新品或提价打破」。这与恒力模型关心的"周期、价差、产能、ROE 衰减"是两套完全不同的语言。</p>
+  </div>
+
+  <h2 class="r">若强行套用恒力模型，会错在哪（数值演示）</h2>
+  <div class="card">
+    <table>
+      <tr><th class="l">模型动作</th><th class="l">强行执行会得到</th><th class="l">为什么错</th></tr>
+      <tr><td class="l"><b>3A 用跨周期均值利润</b></td><td class="l">2023–2026 均值约 5.38 亿 → PE ≈ 20.1 倍，<b>比 TTM 17.4 倍还"贵"</b></td><td class="l">稳定增长股的合格分母是<b>下一年利润</b>，不是历史均值；平滑一个上升序列必然系统性低估价值</td></tr>
+      <tr><td class="l"><b>2 建 ROE 衰减路径</b></td><td class="l">假设稳态 ROE 12%，得出"现价已充分定价、甚至略贵"</td><td class="l">公司 ROE 本就稳定在 11–13%，<b>没有衰减路径可建</b>；把稳态问题当久期问题，会完全错过真正的矛盾（增长率折价）</td></tr>
+      <tr><td class="l"><b>3B 剔现金换生产性资产分母</b></td><td class="l">经营性市值 73.9 亿 ÷ 经营性净资产 11.8 亿 → <b>PB ≈ 6.2 倍</b>，看起来"极贵"</td><td class="l">品牌药的账面净资产不含品牌、渠道与配方价值；在轻资产消费股上做"生产性资产"替换会<b>严重失真</b></td></tr>
+      <tr><td class="l"><b>4 超额收益模型</b></td><td class="l">以 B₀ = 45.92 亿为锚，会把 34 亿类现金当作不产生超额收益的资产反复处理</td><td class="l">分红率 51.89%、股息率 2.79% 的股东回报主导估值，剩余收益模型无法处理"高派息 + 表外品牌"组合</td></tr>
+    </table>
+    <div class="danger" style="margin-top:10px"><b>一句话</b>：模型会给出一个数字，但那个数字回答的是错误的问题。马应龙的核心矛盾是「<b>3% 的增长配 17 倍 PE 是不是便宜</b>」，不是「<b>13% 的 ROE 能撑几年</b>」。</div>
+  </div>
+
+  <h2 class="g">应当改用的估值框架</h2>
+  <div class="card">
+    <table>
+      <tr><th class="l">框架</th><th class="l">为什么贴合</th><th class="l">关键输入</th></tr>
+      <tr class="hl"><td class="l"><b>股利贴现 DDM / 稳态 DCF</b></td><td class="l">低杠杆、盈利稳定、分红率 51.89%、股息率 2.79%，现金流可预测性高；低 β 对应较低 COE</td><td class="l">长期增长率 g（3–5% 假设）、COE（约 8–9%）、派息率能否维持</td></tr>
+      <tr><td class="l"><b>扣现金 EV/EBIT（经营业务单独看）</b></td><td class="l">类现金约 34 亿占市值 32%，直接看 PE 会低估经营业务的便宜程度</td><td class="l">第三方推算：剔除类现金后经营业务隐含 PE 约 11.9 倍</td></tr>
+      <tr><td class="l"><b>历史 PE 分位 + 同业 PE 中枢</b></td><td class="l">品牌消费股估值有稳定的历史锚</td><td class="l">当前 17.39 vs 历史均值 29.68、近 10 年分位 0.8%、同业中位 22.17、板块 27.85</td></tr>
+      <tr><td class="l"><b>PEG / 增长修正</b></td><td class="l">直接对准"增长折价"这个真问题</td><td class="l">净利增速 2.66%（前三季）、营收增速 4.36%、新品放量斜率</td></tr>
+    </table>
+    <p class="small">上表为框架选择建议，未给出目标价：本报告的任务是「判定模型是否适用」，不是替代框架的完整估值。</p>
+  </div>
+
+  <h2 class="a">仍可借用的两个零件</h2>
+  <div class="card">
+    <h3><span class="stepno">6</span>失效条件的可观测化纪律</h3>
+    <p>恒力模型第 6 步要求「每条触发器写成可查证的变量、不许写市场情绪」——这条纪律对任何公司都成立：</p>
+    <ul>
+      <li><b>向上</b>：治痔类收入增速回升、大健康新品（湿巾/眼部护理）占比提升、毛利率止跌、分红率维持 50%+</li>
+      <li><b>向下</b>：毛利率继续下滑（Q3 已 −4.62pct）、医药商业与医疗服务持续负增长、应收账款继续异常扩张、治理问题延续</li>
+      <li><b>时间上的错</b>：品牌延伸与新品的兑现节奏、董事会换届完成时间</li>
+    </ul>
+    <h3 style="margin-top:14px"><span class="stepno">7</span>三因子分工与第 7 步跟踪表</h3>
+    <div class="flash" style="margin-top:6px"><b>估值决定赔率，景气度决定时点，经营决定胜率。三者都不确定时，仓位比观点重要。</b></div>
+    <table style="margin-top:10px">
+      <tr><th class="l">因子</th><th class="l">本案对应读数</th><th>频率</th></tr>
+      <tr><td class="l">经营（胜率）</td><td class="l">治痔单品增速、毛利率、扣非增速、应收账款、新品收入占比</td><td>季度</td></tr>
+      <tr><td class="l">景气度（时点）</td><td class="l">中药板块估值分位、消费医疗需求、集采与医保政策</td><td>月 / 季</td></tr>
+      <tr><td class="l">估值（赔率）</td><td class="l">PE 历史分位、股息率、扣现金 EV/EBIT、同业中枢</td><td>事件驱动</td></tr>
+    </table>
+  </div>
+
+  <div class="danger"><b>本报告的边界</b>：① Gate 0 判为不适用，<b>恒力模型未启动任何定价步骤</b>，本报告不提供目标价；② 类现金 34.1 亿、扣现金 PE 11.9 倍、分红率 51.89%、市占率 48%、新品增速等为第三方研究或媒体口径的【转引/推算】值，未逐项回到原始财报核实；③ 历史 PE 分位存在口径差异（亿牛网 0.8% vs 雪球 7.5%），本报告并列展示未择一；④ 同业估值数据为 11/06 快照；⑤ 替代框架仅列方法与输入，未做估值计算；⑥ 不预测时点、不产生交易信号。</div>
+
+  <div class="foot">
+    <b>数据标注</b>：【查得】2026 三季报财务数据（中国证券网、中证网、新浪财经、巨潮公告 10/29–10/30）、股价与 PB/PE/股息率（腾讯自选股 11/06、中国证券网 11/06）、业务构成（2026 中报）、历史 PE 统计（亿牛网）、同业估值（东财 11/06）。【转引/推算】总股本、类现金 34.1 亿、扣现金 PE 11.9 倍、分红率 51.89%、商誉 0.23 亿、市占率 48%、新品增速、治理事项（雪球/第三方尽调报告）；类现金口径与三季报货币资金 5.57 亿不匹配，因大部分转入交易性金融资产，<b>存在时点与口径差异</b>。【推算】恒等式验算、强行套用的四个数值演示（算式已在正文给出）。【未查得】2026/9/30 类现金精确构成、治痔单品分季度增速、独立的一致预期净利预测。<br>
+    分析框架：<b>恒力模型 v1.0</b>（见 `恒力模型_估值方法论.html`）。本报告为方法论演示，不构成投资建议。
+  </div>
+
+</div>
+</body>
+</html>

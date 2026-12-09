@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>松发股份(603268) 最终执行方案 v2.0 · 2026-11-06</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1a2233; --sub:#5b6472; --line:#e6e9ef;
+    --red:#d64541; --green:#1e9e6a; --blue:#2f6fed; --amber:#d98b1f; --gray:#8a93a3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;}
+  .wrap{max-width:960px;margin:0 auto;padding:30px 20px 60px;}
+  .tag{display:inline-block;font-size:12px;color:var(--blue);background:#eaf1ff;border-radius:20px;padding:3px 12px;margin-bottom:8px;font-weight:600;}
+  h1{font-size:23px;font-weight:700;}
+  .meta{color:var(--sub);font-size:13px;margin:6px 0 20px;}
+  .meta b{color:var(--ink);}
+
+  .verdict{background:linear-gradient(135deg,#eef6ff,#f8fbff);border:1px solid #c9d9f5;border-left:5px solid var(--blue);border-radius:12px;padding:16px 20px;margin-bottom:22px;font-size:14.5px;}
+  .verdict b{color:#1c4fa1;}
+
+  h2{font-size:16px;font-weight:700;margin:28px 0 10px;display:flex;align-items:center;gap:8px;}
+  h2::before{content:"";width:4px;height:15px;background:var(--blue);border-radius:2px;}
+  h2.up::before{background:var(--green);} h2.down::before{background:var(--red);} h2.flat::before{background:var(--amber);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:8px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{background:#f2f5fa;color:var(--sub);padding:8px 9px;font-weight:600;font-size:12.5px;white-space:nowrap;}
+  td{padding:8px 9px;text-align:center;border-top:1px solid var(--line);}
+  td.l,th.l{text-align:left;}
+  .up{color:var(--green);font-weight:700;} .down{color:var(--red);font-weight:700;}
+  .hl{background:#eaf6f0;font-weight:700;}
+  .num{font-variant-numeric:tabular-nums;font-weight:700;}
+
+  .steps{counter-reset:s;}
+  .steps .card{position:relative;padding-left:56px;}
+  .steps .card::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:26px;height:26px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+  .steps .card h3{font-size:14px;margin-bottom:4px;}
+  .steps .card p{font-size:13px;color:var(--sub);}
+  .steps .card p b{color:var(--ink);}
+
+  .zone{display:grid;grid-template-columns:110px 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px;}
+  .zone .zlbl{padding:14px 12px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .zone .zbody{background:var(--card);padding:12px 16px;font-size:13.5px;border-left:1px solid var(--line);}
+  .zone .zbody b{color:var(--ink);}
+  .z1 .zlbl{background:#e3f5ec;color:#14684a;} .z2 .zlbl{background:#eaf1ff;color:#1c4fa1;}
+  .z3 .zlbl{background:#fff5e5;color:#9a6b12;} .z4 .zlbl{background:#fbe9e8;color:#a32723;} .z5 .zlbl{background:#5a1f1c;color:#ffd9d6;}
+
+  .flash{background:#fff8e8;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:8px;}
+  .flash b{color:#9a6b12;}
+  .danger{background:#fdf2f1;border:1px solid #f2cbc8;border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:8px;}
+  .danger b{color:var(--red);}
+  .trigger{background:#f0f7ff;border:1px solid #bcd4f5;border-left:5px solid var(--blue);border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:8px;}
+  .trigger b{color:#1c4fa1;}
+  ul.rules{margin-left:20px;font-size:13.5px;}
+  ul.rules li{margin:6px 0;}
+  .formula{background:#f4f2fc;border:1px solid #d8d0f0;border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:8px;font-variant-numeric:tabular-nums;}
+  .formula b{color:#5b3fa8;}
+  .foot{margin-top:26px;padding:14px 18px;background:#fff6f0;border:1px solid #f5dcc8;border-radius:10px;font-size:12px;color:#8a5a2b;}
+  @media (max-width:680px){ .zone{grid-template-columns:1fr;} .zone .zbody{border-left:none;border-top:1px dashed var(--line);} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<span class="tag">最终执行方案 v2.0 · 2026-11-06 · 取代 v1.x</span>
+<h1>松发股份（603268）：往上、往下、横盘 —— 我的完整应对手册</h1>
+<div class="meta">持仓 65,000 股，成本 120 元｜融资 291 万｜刚需① 280 万（2027-02 中，保险日 1/15）｜刚需② 110 万（2027-07 前，保险日 6/1）</div>
+
+<div class="verdict">
+  <b>方案 v2.0 一句话：减震器改为触发制 + 阶梯（双状态）+ 万能分支公式。</b><br>
+  ① <b>现在不卖任何股票。</b>减震器（卖 12,000 股、转出 134 万）改为两个触发条件：收盘跌破 <b>148.10</b>（次日执行），或 <b>12/31</b> 年底仍横在 165 下方（次日执行）；档 1（177）成交则自动作废。② 价格往上，按双状态阶梯逐档执行。③ 价格往下，1/15 和 6/1 两个保险日按"选表规则 + 万能公式"执行。④ 为什么改：v1.2 的立即执行在数学上是零和的，而"执行不了的计划价值为零"——触发制在反弹情景下反而更优，且匹配真实执行力。
+</div>
+
+<h2>① v1.2 → v2.0 改了什么、为什么</h2>
+<div class="card">
+  <table>
+    <tr><th class="l">情景</th><th class="l">v1.2（本周立即卖 12,000 股）</th><th class="l">v2.0（触发制）</th></tr>
+    <tr><td class="l">反弹先到 177（约三成）</td><td class="l down">12,000 股少卖 28 元/股 ≈ −34 万</td><td class="l up">减震器不开火，档 1 在 177 处理，成本 0</td></tr>
+    <tr><td class="l">横盘 148–165 到年底</td><td class="l">134 万 @149 落袋</td><td class="l">12/31 时限触发，@150–164 落袋 ≈ 持平</td></tr>
+    <tr><td class="l">跌破 148 续跌</td><td class="l">@149 卖出</td><td class="l">@~147 卖出，差 2–3 元 ≈ −3 万</td></tr>
+    <tr><td class="l">假破位 V 反（约一成）</td><td class="l">−34 万（已锁定）</td><td class="l">−35 万（同量级，明码标价的保费）</td></tr>
+  </table>
+  <p style="font-size:13.5px;margin-top:10px"><b>评估结论</b>：立即执行减震器的必要性<b>不强</b>——它本来就是期望值中性、纯心理价值的动作；而如果执行时的心理成本是负的，它的价值归零。触发制把"每天纠结"压缩成"两个明确条件"，且反弹情景下严格更优。<b>代价要说清楚</b>：触发日几乎一定是个难堪的日子（破位下跌），那天执行会更难——所以执行卡必须提前写好，见下。</p>
+</div>
+
+<h2>② 减震器 2.0：触发令（本方案核心新增）</h2>
+<div class="trigger">
+  <b>触发条件（三选一，先到先得）：</b><br>
+  ▸ <b>价格触发</b>：任一交易日<b>收盘价 &lt; 148.10</b> → 次一交易日执行（盘中跌破但收回不算，与"盘中不做决定"铁律一致）<br>
+  ▸ <b>时限触发</b>：<b>2026-12-31 收盘</b>若档 1 未成交且价格 &lt; 165 → 次一交易日执行（防止横盘磨到保险日被迫在最差档执行）<br>
+  ▸ <b>作废条件</b>：档 1（177）已成交 → 减震器永久作废（刚需由阶梯完成，价格更好）
+</div>
+<div class="card">
+  <p style="font-size:13.5px;margin-bottom:8px"><b>执行动作（触发次一交易日，开盘后 30 分钟内）：</b>卖出 <b>12,000 股</b> → 按成交价还融资（下表）→ <b>转出 134 万</b>到银行卡/货基（刚需①完成 134/280，永不回流；成交价低于约 143 元时按实际可转出额转出，见下表与判据）。<b>推荐执行方式：夜市委托</b>——触发当晚（约 20:00 后）在 App 预埋次日卖单（市价或开盘市价单），把"最难的开盘时刻"变成前一晚两分钟的照抄动作，次日全程不看盘，晚间确认成交后办还款转出。</p>
+  <table>
+    <tr><th>成交价</th><th>卖出股数</th><th>需还融资</th><th>转出</th><th>转出后担保比例</th></tr>
+    <tr><td class="num">147</td><td class="num">12,000</td><td class="num">40 万</td><td class="num">134 万</td><td>≈311%</td></tr>
+    <tr><td class="num">145</td><td class="num">12,000</td><td class="num">40 万</td><td class="num">134 万</td><td>≈306%</td></tr>
+    <tr><td class="num">142</td><td class="num">12,000</td><td class="num">44 万</td><td class="num">126 万</td><td>≈305%</td></tr>
+    <tr><td class="num">138</td><td class="num">12,000</td><td class="num">57 万</td><td class="num">109 万</td><td>≈312%</td></tr>
+    <tr><td class="num">135</td><td class="num">12,000</td><td class="num">66 万</td><td class="num">96 万</td><td>≈318%</td></tr>
+  </table>
+  <ul class="rules" style="margin-top:10px">
+    <li><b>懒人判据</b>：卖出 → 还款（按下表，原则：还款至担保比例回到 300% 上方一档）→ <b>剩余现金全部转出（上限 134 万）</b>。成交价低于约 143 元时转出会不足 134 万——属正常，缺口留待 1/15 由万能公式补足</li>
+    <li><b>反拖延条款</b>：触发后最迟第 2 个交易日执行完毕；逾期未执行 = 触发日收盘前无条件按市价完成，<b>不允许"再等等"</b></li>
+    <li><b>跌停条款</b>：若执行日开盘即一字跌停无法成交 → 当日能卖多少卖多少，余额顺延至可成交日，还款与转出按实际成交等比例调整</li>
+    <li><b>一次性</b>：减震器只执行一次。执行后触发系统关闭，后续一切按阶梯与保险日走</li>
+    <li><b>无回补条款</b>：本方案全周期买入指令数为零。卖出的 12,000 股不设回补价、不设观察期——往下跌没钱买（缺口资金靠卖股筹集且已隔离出账户），往上涨不需要买（阶梯在更高的价格卖）。"卖飞"的最大代价约 33–36 万（价格回到 177+ 时与未触发情形的差额），这笔保费已在方案里明码标价，不为它追加任何动作</li>
+  </ul>
+</div>
+
+<h2>③ 本周立即执行清单（顺序不可颠倒）</h2>
+<div class="steps">
+  <div class="card"><h3>关闭"卖出自动还款"</h3><p>券商 App → 融资融券设置 → 关闭自动还款。<b>不关这个，触发日的卖出资金会被自动划走还贷，执行卡全部失效。</b>顺手确认 App"可转出金额"显示正常。</p></div>
+  <div class="card"><h3>写下触发令，贴在屏幕边</h3><p>把②区的触发条件 + 执行表抄在一张纸上。<b>触发令的意义：把"要不要卖"的决定从恐慌日挪到今天。</b>你今天不用卖任何股票，但要为那个日子写好全部数字。</p></div>
+  <div class="card"><h3>打印两张行动卡</h3><p>触发令卡 + 往下保险表（⑤区）。触发时<b>照抄数字，不做临场计算</b>。</p></div>
+  <div class="card"><h3>建立每日例行动作</h3><p>每天<b>收盘后看一次价格</b>（2 分钟，只回答一个问题：触发令亮不亮），盘中禁止打开账户，App 移出手机首屏。周末核对：观察哨 + 融资余额。</p></div>
+</div>
+
+<h2 class="up">④ 往上怎么应对：阶梯（按减震器是否已触发，分两列）</h2>
+<div class="card">
+  <table>
+    <tr><th>档位</th><th>触发价</th><th colspan="2">卖出股数</th><th colspan="2">转出安排</th><th rowspan="2">档后状态</th></tr>
+    <tr><th></th><th></th><th>A：减震器已触发<br>（起点 53,000 股）</th><th>B：减震器未触发<br>（起点 65,000 股）</th><th>A</th><th>B</th></tr>
+    <tr><td>1</td><td class="num">177</td><td class="num">6,000</td><td class="num">18,000</td><td>转 106 万（缺口→40 万）</td><td class="hl">还融资 21 万 + <b>转 280 万（刚需①当日完成 ✓）</b></td><td>A：负债 246 万｜B：负债 270 万</td></tr>
+    <tr><td>2</td><td class="num">187</td><td class="num">8,000</td><td class="num">8,000</td><td class="hl">转 40 万（<b>刚需①完成 ✓</b>）</td><td>现金留存（145 万）</td><td>A：负债 246 万｜B：负债 270 万</td></tr>
+    <tr><td>3</td><td class="num">200</td><td class="num">12,000</td><td class="num">12,000</td><td><b>还 246 万清零</b></td><td><b>还 270 万清零</b></td><td><b>零负债</b>（A 余 104 万｜B 余 137 万现金）</td></tr>
+    <tr><td>4</td><td class="num">220</td><td class="num">5,000</td><td class="num">5,000</td><td colspan="2" class="hl">转 110 万（<b>刚需②完成 ✓</b>）</td><td>零负债</td></tr>
+    <tr><td>5</td><td class="num">250</td><td class="num">8,000</td><td class="num">8,000</td><td colspan="2">转 200 万（落袋①）</td><td>零负债</td></tr>
+    <tr><td>6</td><td class="num">300</td><td class="num">14,000</td><td class="num">21,000</td><td>转 420 万 + 结余 104 万</td><td>转 420 万 + 结余 137 万</td><td><b>清仓</b></td></tr>
+    <tr><td class="hl">合计</td><td class="hl">—</td><td class="hl">53,000 ✓</td><td class="hl">65,000 ✓</td><td class="hl">转出 1,114 万</td><td class="hl">转出 1,147 万</td><td class="hl">0 股 / 0 负债</td></tr>
+  </table>
+  <ul class="rules" style="margin-top:10px">
+    <li><b>B 列的区别只有一条</b>：档 1 变成 18,000 股、一次性完成刚需①（卖得更多但价格是 177，比保险日强得多）；档 4–6 完全相同</li>
+    <li><b>挂单方式</b>：限价挂在心理价下方 1–2 元（175 / 185 / 198），成交优先于价格完美</li>
+    <li><b>跳空条款</b>：单日跳涨越过两档时合并执行；<b>落袋档无截止日</b>，不适用保险规则</li>
+  </ul>
+</div>
+
+<h2 class="down">⑤ 往下怎么应对：保险日 + 选表规则 + 万能公式</h2>
+<div class="danger">
+  <b>两个保险触发日（比价格优先级更高）：</b><br>
+  ▸ <b>2027-01-15</b>：刚需①未凑齐 → 次日按表执行，不看价格、不例外。<br>
+  ▸ <b>2027-06-01</b>：刚需②未凑齐（110 万）→ 同机制。<br>
+  <b>1/15 执行前第一步：按下方规则选表。</b>
+</div>
+<div class="card">
+  <p style="font-size:13.5px;margin-bottom:8px"><b>选表规则</b>（按 1/15 前实际发生的事）：</p>
+  <ul class="rules">
+    <li>档 2（187）已成交 → 刚需①已齐，<b>1/15 无事可做</b></li>
+    <li>档 1 已成交（无论 A/B 路径）→ <b>表 B</b>（A 路径缺口 40 万）</li>
+    <li>仅减震器已触发（148 破位 / 12/31 时限）→ <b>表 A</b>（缺口 146 万）</li>
+    <li>什么都没发生（价格全程 ≥148.10）→ <b>表 C</b>（缺口 280 万，届时价格必 ≥148）</li>
+  </ul>
+</div>
+<div class="card">
+  <p style="font-size:13.5px;margin-bottom:8px"><b>表 A · 仅减震器已触发</b>（53,000 股、负债 246 万、缺口 146 万；按触发价 ≈147、转出 134 万计。若成交价低于 143 导致转出不足 134 万，缺口按实际差额增大、负债以实际还款为准——直接用万能公式执行，勿硬套本表）</p>
+  <table>
+    <tr><th>1/15 届时价格</th><th>还需卖出</th><th>需先还融资</th><th>转出后负债</th></tr>
+    <tr><td class="num">177+</td><td class="num">8,250</td><td>0</td><td>246 万</td></tr>
+    <tr><td class="num">170</td><td class="num">8,600</td><td>0</td><td>246 万</td></tr>
+    <tr><td class="num">160</td><td class="num">10,250</td><td>18 万</td><td>228 万</td></tr>
+    <tr><td class="num">150</td><td class="num">12,700</td><td>45 万</td><td>201 万</td></tr>
+    <tr><td class="num">140</td><td class="num">15,500</td><td>71 万</td><td>175 万</td></tr>
+    <tr><td class="num">130</td><td class="num">18,700</td><td>98 万</td><td>148 万</td></tr>
+    <tr><td class="num">120</td><td class="num">22,500</td><td>124 万</td><td>122 万</td></tr>
+  </table>
+</div>
+<div class="card">
+  <p style="font-size:13.5px;margin-bottom:8px"><b>表 B · 档 1 已成交（A 路径）</b>（47,000 股、负债 246 万、缺口 40 万）</p>
+  <table>
+    <tr><th>1/15 届时价格</th><th>还需卖出</th><th>需先还融资</th><th>转出后负债</th></tr>
+    <tr><td class="num">177+</td><td class="num">2,300</td><td>0</td><td>246 万</td></tr>
+    <tr><td class="num">160</td><td class="num">3,300</td><td>13 万</td><td>233 万</td></tr>
+    <tr><td class="num">150</td><td class="num">5,100</td><td>37 万</td><td>209 万</td></tr>
+    <tr><td class="num">140</td><td class="num">7,200</td><td>60 万</td><td>186 万</td></tr>
+    <tr><td class="num">130</td><td class="num">9,500</td><td>84 万</td><td>162 万</td></tr>
+    <tr><td class="num">120</td><td class="num">12,300</td><td>107 万</td><td>139 万</td></tr>
+  </table>
+</div>
+<div class="card">
+  <p style="font-size:13.5px;margin-bottom:8px"><b>表 C · 什么都没触发</b>（65,000 股、负债 291 万、缺口 280 万；因减震器未触发，届时价格必 ≥148）</p>
+  <table>
+    <tr><th>1/15 届时价格</th><th>还需卖出</th><th>需先还融资</th><th>转出后负债</th></tr>
+    <tr><td class="num">177+</td><td class="num">15,800</td><td>0</td><td>291 万</td></tr>
+    <tr><td class="num">170</td><td class="num">17,900</td><td>24 万</td><td>267 万</td></tr>
+    <tr><td class="num">160</td><td class="num">21,100</td><td>57 万</td><td>234 万</td></tr>
+    <tr><td class="num">155</td><td class="num">22,800</td><td>73 万</td><td>218 万</td></tr>
+    <tr><td class="num">150</td><td class="num">24,600</td><td>89 万</td><td>202 万</td></tr>
+    <tr><td class="num">148</td><td class="num">25,400</td><td>96 万</td><td>195 万</td></tr>
+  </table>
+</div>
+<div class="formula">
+  <b>万能公式（任何中间状态、部分成交、6/1 刚需②，都套这一个）：</b><br>
+  第 1 步：缺口 G = 刚需总额 − 已转出（App 一查便知）<br>
+  第 2 步：需先还融资 <b>R =（3 × 当前负债 + G − 持仓股数 × 价格）÷ 2</b>（算出负数则取 0）<br>
+  第 3 步：卖出 <b>（R + G）÷ 价格</b> 股 → 还款 R → 转出 G<br>
+  验算例：59,000 股、负债 291 万、缺口 174 万、价格 160 → R =（873+174−944）÷2 = 52 万，卖 14,100 股，转出后比例 300.4% ✓<br>
+  简化判据：<b>App"可转出金额"若已 ≥ 缺口，直接卖 缺口÷价格，无需还款。</b>顺序固定：卖出 → 还款 → 看可转出 → 转出，当天完成。
+</div>
+<div class="flash">
+  <b>120 行动卡（恐慌时读这行）：</b><br>
+  股价 120、走表 A 路径时：保险机制已执行完毕，我持有约 19,100 股、负债约 77 万、390 万刚需全部到账。净值约 543 万，<b>对比今天 680 万的损伤上限约 137 万（16%），已知、有界、可承受。</b>表 B/C 路径终态更轻或相当。剩余仓位零期限，等修复。<b>不追加动作，不补仓，不改计划。</b>
+</div>
+<div class="flash">
+  <b>强平事实（恐惧发作时读这行）：</b>维持担保比例强平线按 130% 计，对应股价 <b>58 元</b>。不跌破 58 元，<b>市场上没有任何力量能强平我一股</b>——130、120、110 的每一个卖出决定都是我自己做的、写在表上的。
+</div>
+<div class="card">
+  <table>
+    <tr><th class="l">下行观察哨</th><th class="l">阈值</th><th class="l">含义</th></tr>
+    <tr><td class="l">148.10（11/3 前低）</td><td class="l">收盘跌破</td><td class="l"><b>三重身份</b>：①触发减震器（次日执行）②模型熊市分支确认（放量 ≥10 万手破位时）③1/15 选表依据。缩量阴跌连续 3 日收盘 &lt;148.10 同样有效。<b>注意：定增成本线是 146.02，在本线下方约 2 元</b>，是下一道防守而非触发线</td></tr>
+    <tr><td class="l">融资余额</td><td class="l">8.24 亿（90 分位高位）</td><td class="l">大降 = 去杠杆（正面）；续增 = 强平弹药仍在（负面）</td></tr>
+    <tr><td class="l">回购执行进度（新）</td><td class="l">月度回购进展公告（11/6 公告：5–10 亿 / ≤260 元 / 12 个月）</td><td class="l">150–160 区间持续实际买入 = 真实支撑（正面）；长期不动或仅贴下限执行 = 信号衰减（负面）。<b>每月核对一次累计回购金额</b>，是判断"150 保卫战"真伪的第一手数据</td></tr>
+    <tr><td class="l">定增解禁（新）</td><td class="l"><b>2027-01-29</b>：4,793.86 万股（占总股本 4.7%，<b>流通盘 +20%</b>），15 家获配方成本 146.02 元</td><td class="l">落在 1/15 保险日之后：不影响刚需执行，只影响剩余持仓的 2 月路径。届时定增盘浮盈大 → 兑现卖压；浮亏/保本 → 惜售。另留意徐群华（938 万股、93.5% 已质押）解禁后动向</td></tr>
+    <tr><td class="l">恒力系制裁进展（新）</td><td class="l">OFAC 11/4 给恒力炼化（恒力石化 600346 子公司，2026/4 已列 SDN）等条目追加次级制裁标识</td><td class="l"><b>不涉及恒力重工</b>，对船厂属情绪冲击（触发令机制天然应对，无需判断多空）；若未来制裁直接触及恒力重工或恒力集团本体 → 基本面重估事件：落袋档全部下调、3000 亿假设重评。跟踪每次 OFAC 名单更新与公司澄清公告</td></tr>
+    <tr><td class="l">301 港口费暂停期（新）</td><td class="l"><b>2026-11-09</b> 到期；USTR 10/26 已提议延长两个月<b>至 2027-01-09</b>（程序推进中，最终生效公告待确认）</td><td class="l">方向是延长而非恢复征收，周一更可能是利空解除的确认；若意外恢复征收 → 行业级利空（新接订单、船价指数），仍由收盘价与触发令处理，不临场判断</td></tr>
+    <tr><td class="l">基本面信号</td><td class="l">① Q4 交付 159 亿能否兑现（1 月见分晓）② 单季毛利率 28.35% 能否守住（2023–24 低价单集中交付风险）③ 发动机外供进展 ④ 克拉克森新船价格指数斜率（现约 186.6 点、年内 +1.0%、历史 97.4% 分位）</td><td class="l">任一恶化 → 3000 亿长期假设重估、落袋档全部下调。<b>核心软肋</b>：2027 年一致预期隐含单船收入 7.51 亿（较 2026 年 +25%），而船价指数仅 +1%，船型升级只能解释 8–12 个点</td></tr>
+  </table>
+</div>
+
+<h2 class="flat">⑥ 横盘怎么应对：什么也不做，就是动作</h2>
+<div class="card">
+  <p style="font-size:13.5px">150–176 区间是最可能的长期状态（模型 3 个月中位 156），此区间<b>无任何日度操作</b>。但记住一条时限：<b>12/31 收盘若仍 &lt;165 且档 1 未成交 → 减震器次日执行</b>（②区时限触发）。其余任务：</p>
+  <ul class="rules">
+    <li>每天收盘看一眼价格（只回答：触发令亮不亮），周末核对观察哨</li>
+    <li>11/17 临时股东大会公告扫一眼</li>
+    <li>季度跟踪：船东新签订单、钢价、Q4 业绩预告（1 月中旬）</li>
+  </ul>
+</div>
+
+<h2>⑦ 价格分区速查（贴屏幕的那张）</h2>
+<div class="zone z1"><div class="zlbl">≥177</div><div class="zbody"><b>阶梯启动</b>：按④对应列逐档执行。档 1 成交之日起，减震器作废。刚需①在 177–187 清零（B 路径 177 当日完成），200 档清负债。</div></div>
+<div class="zone z2"><div class="zlbl">165–176</div><div class="zbody"><b>观察区</b>：无操作。距档 1 一步之遥，忍耐就是策略。但 12/31 收盘落在此区且档 1 未成交 → 时限触发不适用（≥165），继续等档 1。</div></div>
+<div class="zone z3"><div class="zlbl">150–164</div><div class="zbody"><b>横盘主战场</b>：日常无操作。<b>唯一例外：12/31 收盘在此区 → 减震器次日执行。</b>其余时间盯缩量（&lt;8 万手 + 147.3 不破 = 筑底信号）与融资余额方向。</div></div>
+<div class="zone z4"><div class="zlbl">130–148</div><div class="zbody"><b>触发与预备区</b>：任一收盘 &lt;148.10 → <b>次日执行减震器（本区唯一强制动作）</b>。执行后读⑤表 A 对应行备战 1/15。距离保险日越近，越按表不按感觉。</div></div>
+<div class="zone z5"><div class="zlbl">&lt;130</div><div class="zbody"><b>按表执行区</b>：未到保险日 → 继续持有等待（强平在 58 元以上不存在），确保保险日当天一定执行；已到保险日 → 按选表规则 + 万能公式执行，当天完成。</div></div>
+
+<h2>⑧ 六条铁律（写在行动卡背面）</h2>
+<ul class="rules">
+  <li><b>触发令就是合同</b>：条件亮灯 → 次日照卡执行。触发日的你会想违约，那一天的计划价值最大，也最不能由"当时的你"做主</li>
+  <li><b>刚需资金出账即隔离</b>：每次转出当天完成，去银行卡/货基，永不回流信用账户</li>
+  <li><b>盘中不做任何决定</b>：这只股日内振幅常态 8–10%，盘中价格没有决策价值；所有触发以收盘价为准</li>
+  <li><b>禁止补仓</b>：计划里没有补仓这个动作。1/15 前、6/1 前，任何"摊低成本"的念头都不执行</li>
+  <li><b>浮盈不是钱</b>：被保护的是 1,000 万本金、390 万刚需和 58 元以上的完全自主权——这三样从头到尾没暴露在危险里</li>
+  <li><b>只认这一份文件</b>：日报是历史记录，模型是参考地图，执行只看本方案 v2.0</li>
+</ul>
+
+<div class="foot">
+  <b>免责声明</b>：本方案为个人研究性质的风险管理框架，基于公开网络数据与量化模型估算（蒙特卡洛 v3.1：3 个月中位 156 元，P25–P75 = 139–175，触 ≤130 概率 35%），不构成投资建议。所有券商机制（300% 提取线、自动还款、强平线 130%）以实际合同与 App 显示为准，执行前逐项核实。<br>
+  <b>版本 v2.0（2026-11-06）</b>：减震器由"本周立即执行"改为触发制（收盘 &lt;148.10 价格触发 / 12/31 时限触发 / 档 1 成交作废），原因：立即执行期望值中性而执行概率低，触发制反弹情景更优且匹配执行力；阶梯改为双状态版（A 起点 53,000 股 / B 起点 65,000 股，B 列档 1 = 18,000 股当日完成刚需①）；分支表改为"选表规则 + 万能公式"结构，覆盖全部中间状态。修订仅限：保险日临近时按最新价格重算；基本面信号触发时重估落袋档。
+</div>
+
+</div>
+</body>
+</html>
