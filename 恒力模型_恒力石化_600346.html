@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恒力模型 · 恒力石化(600346) 适用性判断与反解诊断</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1a2233;--sub:#5b6472;--line:#e6e9ef;--red:#d64541;--green:#1e9e6a;--blue:#2f6fed;--amber:#d98b1f;--gray:#8a93a3;--purple:#5b3fa8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;}
+  .wrap{max-width:980px;margin:0 auto;padding:30px 20px 60px;}
+  .tag{display:inline-block;font-size:12px;color:var(--blue);background:#eaf1ff;border-radius:20px;padding:3px 12px;margin-bottom:8px;font-weight:600;}
+  h1{font-size:23px;font-weight:700;}
+  .meta{color:var(--sub);font-size:13px;margin:6px 0 20px;}.meta b{color:var(--ink);}
+  .verdict{border-radius:12px;padding:16px 20px;margin-bottom:16px;font-size:14.5px;}
+  .verdict.no{background:linear-gradient(135deg,#fdf2f1,#fffafa);border:1px solid #f2cbc8;border-left:5px solid var(--red);}.verdict.no b{color:var(--red);}
+  .verdict.info{background:linear-gradient(135deg,#eef6ff,#f8fbff);border:1px solid #c9d9f5;border-left:5px solid var(--blue);}.verdict.info b{color:#1c4fa1;}
+  h2{font-size:16px;font-weight:700;margin:26px 0 10px;display:flex;align-items:center;gap:8px;}
+  h2::before{content:"";width:4px;height:15px;background:var(--blue);border-radius:2px;}
+  h2.g::before{background:var(--green);}h2.r::before{background:var(--red);}h2.a::before{background:var(--amber);}h2.p::before{background:var(--purple);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;}
+  .card.gate{background:linear-gradient(135deg,#f0f7ff,#fbfdff);border-color:#bcd4f5;}
+  .card h3{font-size:14.5px;margin-bottom:8px;}
+  .card p{font-size:13.5px;color:var(--sub);margin:7px 0;}
+  .card p b,.card li b,.card td b{color:var(--ink);}
+  .card ul,.card ol{margin:6px 0 6px 20px;font-size:13.5px;color:var(--sub);}
+  .card li{margin:5px 0;}
+  .stepno{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:1px 9px;font-size:12px;margin-right:8px;vertical-align:2px;}
+  .stepno.g0{background:var(--green);}.stepno.core{background:var(--purple);}
+  .small{font-size:12px;color:var(--gray);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{background:#f2f5fa;color:var(--sub);padding:8px 9px;font-weight:600;font-size:12.5px;white-space:nowrap;}
+  td{padding:8px 9px;text-align:center;border-top:1px solid var(--line);}
+  td.l,th.l{text-align:left;}
+  .hl{background:#eaf6f0;font-weight:700;}.num{font-variant-numeric:tabular-nums;font-weight:700;}
+  .up{color:var(--green);font-weight:700;}.down{color:var(--red);font-weight:700;}
+  .formula{background:#f4f2fc;border:1px solid #d8d0f0;border-radius:10px;padding:14px 18px;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums;}
+  .formula b{color:var(--purple);}
+  .flash{background:#fff8e8;border:1px solid #f0dcb8;border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:10px;}.flash b{color:#9a6b12;}
+  .danger{background:#fdf2f1;border:1px solid #f2cbc8;border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:10px;}.danger b{color:var(--red);}
+  .foot{margin-top:26px;padding:14px 18px;background:#fff6f0;border:1px solid #f5dcc8;border-radius:10px;font-size:12px;color:#8a5a2b;}
+  @media (max-width:680px){table{font-size:12px;}th,td{padding:6px 5px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="tag">恒力模型 · 实案应用 02</span>
+  <h1>恒力石化 600346 · 触发条件不成立，但零件可借用</h1>
+  <p class="meta">分析日期 <b>2026-11-08</b>｜价格基准 <b>2026-11-06 收盘 16.62 元</b>｜财务基准 <b>2026 三季报（10/28 披露）</b><br>
+  模型版本 <b>恒力模型 v1.0</b>｜本报告为方法论演示，非投资建议</p>
+
+  <div class="verdict no">
+    <b>Gate 0 结论：模型不启动（触发条件不成立）。</b><br>
+    恒力石化是「PE 低（TTM 9.5 倍）+ PB 也低（1.56 倍）」——<b>没有 PE/PB 背离，恒等式完全自洽</b>，不存在模型要解决的伪争论。按纪律，第 1 步之后应当停止，不能为了做出一个目标价而硬套。<br>
+    但模型的三个零件仍有诊断价值，本报告借用它们回答一个更有意思的问题：<b>卖方综合目标价 22.84 元，究竟隐含了什么假设？</b>
+  </div>
+
+  <div class="verdict info">
+    <b>一句话发现</b>：现价 16.62 元反解出的<b>隐含永续 ROE 约 13.6%</b>；卖方目标价 22.84 元对应<b>稳态 ROE 约 18%</b>——而券商自己预测的 2027–2028 年 ROE 正好是 17.9%–18.1%。<b>换句话说，卖方目标价的本质是"相信当前景气 ROE 可以永续"，不是"发现了低估"。</b>多空分歧被压缩成一个可检验的数字：4.4 个百分点的 ROE 久期，约合 6.3 元股价。
+  </div>
+
+  <h2>数据快照</h2>
+  <div class="card">
+    <table>
+      <tr><th class="l">项目</th><th>数值</th><th class="l">来源 / 口径</th></tr>
+      <tr><td class="l">收盘价 / 总市值 / 总股本</td><td class="num">16.62 元 / 1170 亿 / 70.39 亿股</td><td class="l">中国证券网 11/06、东财 F10</td></tr>
+      <tr><td class="l">归母净资产 / 每股净资产</td><td class="num">748.73 亿 / 10.6367 元</td><td class="l">2026 三季报</td></tr>
+      <tr><td class="l">PB / PE</td><td class="num">1.56 / TTM 9.51、动 8.56、静 16.54</td><td class="l">腾讯自选股 11/06；PB 亦可用 1170/748.73 验算</td></tr>
+      <tr><td class="l">2026 前三季营收 / 归母净利</td><td class="num">1511.27 亿（−4.03%）/ 102.56 亿（+104.2%）</td><td class="l">三季报；<b>量减价增</b></td></tr>
+      <tr><td class="l">扣非归母净利</td><td class="num">78.98 亿（+88.7%）</td><td class="l">与归母差 <b>23.58 亿</b></td></tr>
+      <tr><td class="l">加权 ROE / 年化 / ROIC</td><td class="num">14.45% / 约 19.3% / 5.47%</td><td class="l">三季报、上证报</td></tr>
+      <tr><td class="l">资产负债率</td><td class="num">71.88%</td><td class="l">上年同期 76.41%，<b>杠杆在下降</b></td></tr>
+      <tr><td class="l">净利率</td><td class="num">约 6.79%</td><td class="l">上年同期约 3.19%</td></tr>
+      <tr><td class="l">历史净利（亿元）</td><td class="num">23.18 / 69.05 / 70.44 / 70.75</td><td class="l">2022 / 2023 / 2024 / 2025</td></tr>
+      <tr class="hl"><td class="l">一致预期净利（亿元）</td><td class="num">128.06 / 141.42 / 159.72</td><td class="l">2026E（23 家）/ 2027E / 2028E；对应 PE 9.13 / 8.27 / 7.33</td></tr>
+      <tr><td class="l">卖方综合目标价</td><td class="num">22.84 元（+37.4%）</td><td class="l">机构一致预期 11/06 口径</td></tr>
+      <tr><td class="l">主营构成</td><td class="num">炼化 45% / PTA 28% / 聚酯 21%</td><td class="l">2026 中报</td></tr>
+    </table>
+  </div>
+
+  <h2 class="g">Gate 0 · 适用性与地基审查</h2>
+  <div class="card gate">
+    <h3><span class="stepno g0">0.1</span>触发识别：<b>不成立</b></h3>
+    <p>模型要求「前瞻 PE 极低而 PB 显著高于同业」或「ROE 高到让 PE 与 PB 分裂」。恒力石化的 PB 1.56 低于模型样本（松发 6.6），也低于多数成长型制造业；PE 9.5 与 PB 1.56 之间没有张力。<b>它更像一家被按周期股折价的普通重资产公司，不是"高 ROE 久期"问题。</b></p>
+  </div>
+  <div class="card gate">
+    <h3><span class="stepno g0">0.2</span>六道硬门槛（记录用，因触发已不成立，不用于放行）</h3>
+    <table>
+      <tr><th class="l">#</th><th class="l">门槛</th><th>判定</th><th class="l">依据</th></tr>
+      <tr><td>1</td><td class="l">净资产以有形生产性资产为主</td><td class="up">通过</td><td class="l">2000 万吨炼化一体化、PTA、聚酯、新材料产能，重资产</td></tr>
+      <tr><td>2</td><td class="l">ROE 为正、可分解</td><td class="up">通过</td><td class="l">14.45%（前三季）/ 年化 19.3%，可拆净利率、周转率、权益乘数</td></tr>
+      <tr><td>3</td><td class="l">盈利有周期性与可回归中枢</td><td class="up">通过</td><td class="l">2022 谷底 23 亿 → 2023–25 平台约 70 亿 → 2026 上行</td></tr>
+      <tr><td>4</td><td class="l">非金融 / 非杠杆经营型</td><td class="up">通过</td><td class="l">制造业；高负债是资本结构，不是经营本身</td></tr>
+      <tr><td>5</td><td class="l">净资产口径连续可比</td><td class="up">通过</td><td class="l">无重组导致的 B 序列断裂</td></tr>
+      <tr><td>6</td><td class="l">COE 可估、稳态年份可定义</td><td class="a" style="color:var(--amber);font-weight:700">有条件</td><td class="l">制裁、油价、价差三重外生变量使稳态年份难指认</td></tr>
+    </table>
+    <p><b>门槛全过，但模型仍不启动</b>——这正是 Gate 0 的设计：门槛是"必要条件"，触发识别是"启动条件"，两者都要满足。硬套只会把一家没有估值悖论的公司，算出一个虚假的精确目标价。</p>
+  </div>
+  <div class="card gate">
+    <h3><span class="stepno g0">0.3</span>地基审查：<b>104% 增长的成色</b></h3>
+    <ul>
+      <li><b>营收 −4.03%，净利 +104.2%</b>：典型"量减价增"。PTA 上半年均价 +19.41% 而营收 −14.34%（销量主动收缩约 28%）；Q3 炼化产品均价环比 +22.15%、销量 −17.40%</li>
+      <li class="down"><b>税金及附加同比减少约 34.13 亿</b>、财务费用减少约 2.70 亿，是利润增长的重要驱动；<b>Q3 综合毛利率同比下降 4.10pct</b></li>
+      <li><b>油价上涨贡献库存收益</b>；公司存在"保价惜售"策略（减少当期销售、增加库存），效果取决于价格上行持续性</li>
+      <li><b>扣非 78.98 亿 vs 归母 102.56 亿</b>，差 23.58 亿；经营现金流 192.52 亿（−4.38%）</li>
+      <li><b>券商分歧显著</b>：2026E 中金 101 亿 / 华泰 126 亿 / 申万 128 亿 / 中信建投 125.7 亿 / 一致预期 128.06 亿；2027E 131.9–157 亿。分歧集中在<b>布伦特油价能否维持 80 美元以上</b>与炼化价差</li>
+    </ul>
+    <p><b>依赖声明</b>：2026–2028 一致预期建立在「炼化景气延续高位、产能拐点临近、油价温和上行」三项前提上。任何一项转向，跨周期均值都要重算。</p>
+  </div>
+
+  <h2>第 1 步 · 恒等式验证（到此停止）</h2>
+  <div class="card">
+    <div class="formula"><b>PB ÷ PE = 1.56 ÷ 9.51 = 16.4% ≈ TTM ROE</b>　→　等式自洽，无悖论</div>
+    <p>低 PE 与低 PB 是同一件事（ROE 约 16%）的两种说法，市场给的倍数与盈利能力匹配。<b>没有一个"贵不贵"的争议需要模型来消解，第 2–5 步的定价流程不启动。</b></p>
+    <p class="small">补充：一致预期 2027E PB 1.28 意味着净资产从 748.73 亿增至约 914 亿（+22%）——<b>PB 下降是留存收益把分母做大，不是估值变便宜</b>，这正是模型第 1 步提醒的会计现象。</p>
+  </div>
+
+  <h2 class="p">借用 A · 第 2 步的 ROE 解剖：与松发的镜像对照</h2>
+  <div class="card">
+    <p>虽然不定价，但「高 ROE 从哪来」这个问题依然值得问，且答案与模型样本完全相反：</p>
+    <table>
+      <tr><th class="l">维度</th><th class="l">松发股份（模型样本）</th><th class="l">恒力石化（本案）</th></tr>
+      <tr><td class="l">ROE 水平</td><td>46.56%（2026 前三季）</td><td>14.45%（前三季）/ 年化 19.3%</td></tr>
+      <tr class="hl"><td class="l"><b>主要来源</b></td><td class="l"><b>61% 来自杠杆</b>：重组把 494 亿资产装进 94 亿净资产，权益乘数 5.31</td><td class="l"><b>几乎全部来自净利率</b>：3.19% → 6.79% 翻倍；资产负债率反而从 76.41% 降至 71.88%</td></tr>
+      <tr><td class="l">性质</td><td class="l">杠杆型 / 会计型</td><td class="l"><b>质量型 / 价差型</b></td></tr>
+      <tr><td class="l">衰减机制</td><td class="l">净资产追赶利润，每年蒸发 3–5pct</td><td class="l">炼化价差与库存收益回落；<b>不是会计自然衰减，是周期回落</b></td></tr>
+      <tr><td class="l">PB</td><td>6.6 倍</td><td>1.56 倍</td></tr>
+    </table>
+    <p><b>结论</b>：同一套 ROE 解剖工具，能区分"高 ROE 是垫出来的还是赚出来的"。恒力石化的 ROE 质量更好，但正因为市场清楚它来自价差周期，才只给 1.56 倍 PB——<b>市场不是没看见 ROE 改善，是不相信它久期长</b>。这一句正是后面反解要量化的东西。</p>
+  </div>
+
+  <h2>借用 B · 第 3A 步的分母敏感性</h2>
+  <div class="card">
+    <table>
+      <tr><th class="l">分母口径</th><th>利润</th><th>PE</th><th class="l">评价</th></tr>
+      <tr><td class="l">2027E 归母（一致预期）</td><td>141.42 亿</td><td class="num">8.27</td><td class="l">与卖方口径一致，用景气高位年份</td></tr>
+      <tr><td class="l">2028E 归母（一致预期）</td><td>159.72 亿</td><td class="num">7.33</td><td class="l">用周期路径的最高年，最"便宜"</td></tr>
+      <tr class="hl"><td class="l"><b>2022–2028 七年均值</b></td><td><b>94.66 亿</b></td><td class="num"><b>12.36</b></td><td class="l"><b>跨周期中枢，比 2027E 贵 50%</b></td></tr>
+      <tr><td class="l">2023–2025 平台期均值</td><td>70.08 亿</td><td class="num">16.69</td><td class="l">若景气回到 2023–25 平台</td></tr>
+    </table>
+    <p class="small">七年均值算式的实际值：23.18 + 69.05 + 70.44 + 70.75 + 128.06 + 141.42 + 159.72 = 662.62 亿，÷7 = 94.66 亿。其中 2026–2028 为【预期值】而非已实现，均值含预测成分。</p>
+    <p><b>结论</b>：同一价格 16.62 元，PE 可以是 7.33（用 2028E 峰值路径）也可以是 16.69（回到平台期）。<b>"8 倍 PE 很便宜"这句话，隐含了"景气至少延续到 2028"这半句没说出口的话。</b></p>
+  </div>
+
+  <h2 class="p">借用 C · 第 4 步反解：把卖方目标价翻译成一个假设</h2>
+  <div class="card">
+    <div class="formula">
+      <b>V = B₀ + (ROE<sub>ss</sub> − COE) × B₀ / (COE − g)</b>　<span class="small">（简化永续形式）</span><br>
+      B₀ = 748.73 亿｜V = 1170 亿｜<b>COE = 9.4%</b>、<b>g = 2%</b>（<b>沿用松发参数，属借用值</b>）｜COE − g = 7.4%
+    </div>
+    <p><b>反解</b>：V/B₀ = 1.563 = 1 + (ROE − 9.4%)/7.4% → <b>现价隐含的永续 ROE ≈ 13.6%</b>。<br>
+    对照：2026 年化 ROE 约 19.3%，券商预测 2027/2028 为 18.05%/17.86%。<b>市场在按"景气回落、ROE 退回 13–14%"定价</b>——与松发"现价隐含 17% vs 当期 47%"是同类型的悲观，只是幅度温和得多。</p>
+    <p><b>灵敏度</b>：每 1 个百分点稳态 ROE ≈ <b>1.44 元/股</b>（= 748.73 ÷ 7.4% × 1% ÷ 70.39 亿股）。</p>
+    <table>
+      <tr><th class="l">稳态 ROE 情景</th><th>对应市值</th><th>对应股价</th><th class="l">含义</th></tr>
+      <tr><td class="l">11%（景气明显回落）</td><td>910.6 亿</td><td class="num down">12.94 元</td><td class="l">下沿</td></tr>
+      <tr class="hl"><td class="l"><b>13.6%（现价反解）</b></td><td>1170 亿</td><td class="num"><b>16.62 元 ✓</b></td><td class="l"><b>验算与收盘价一致</b></td></tr>
+      <tr><td class="l">15%（景气部分延续）</td><td>1315.4 亿</td><td class="num">18.69 元</td><td class="l">中枢</td></tr>
+      <tr><td class="l">18%（当前景气永续）</td><td>1618.8 亿</td><td class="num up">23.00 元</td><td class="l"><b>≈ 卖方目标价 22.84 元</b></td></tr>
+    </table>
+    <div class="flash" style="margin-top:10px"><b>本报告最有价值的一行</b>：卖方综合目标价 22.84 元 ≈ 稳态 ROE 18%，而券商自己预测的 2027–2028 年 ROE 恰好是 17.9%–18.1%。<b>目标价不是"发现低估"，而是把预测期的高 ROE 直接当成了永续 ROE。</b>市场与卖方的全部分歧 = 4.4pct ROE × 1.44 元 ≈ <b>6.3 元股价</b>，争的是"炼化景气能撑多久"，不是谁算错了。</div>
+    <p class="small">※ 简化永续模型忽略了 2026–2028 高 ROE 预测期；若把该段显性建模，隐含稳态 ROE 会更低（即市场更悲观）。COE、g 为借用/主观参数，换一组数值结论会变。本表为<b>方法演示，不是估值结论</b>。</p>
+  </div>
+
+  <h2 class="r">第 6 步 · 失效条件（借用）</h2>
+  <div class="card">
+    <table>
+      <tr><th class="l">类型</th><th class="l">可观测触发器</th><th class="l">映射</th></tr>
+      <tr><td class="l"><b>向上</b></td><td class="l">炼化/PTA 加工价差扩大、布伦特维持 80 美元上方、下游补库、新材料（BOPET 70 万吨、锂电隔膜）转固放量、行业资本开支拐点兑现</td><td class="l">稳态 ROE 上修至 18% → 23 元</td></tr>
+      <tr><td class="l"><b>向下</b></td><td class="l">油价急跌带来的库存损失、"保价惜售"库存反向、价差收窄、<b>制裁升级</b>（子公司恒力炼化已在 SDN 清单，11/4 追加次级标识，涉及原油采购/美元结算/保险）</td><td class="l">稳态 ROE 下修至 11% → 12.9 元</td></tr>
+      <tr><td class="l"><b>时间上的错</b></td><td class="l">产能拐点节奏、新材料项目转固、第五期回购（2–3 亿，≤25 元，截至 10/31 累计 1113.41 万股）执行速度</td><td class="l">锚不动，达成年份后移</td></tr>
+    </table>
+    <p class="small">注：制裁事件属于恒力系炼化子公司，与松发股份（恒力重工）不是同一上市主体；此处的传导是集团原油采购与结算摩擦，非直接业务限制。</p>
+  </div>
+
+  <h2 class="a">第 7 步 · 三因子分工</h2>
+  <div class="card">
+    <div class="flash"><b>估值决定赔率，景气度决定时点，经营决定胜率。三者都不确定时，仓位比观点重要。</b></div>
+    <ul>
+      <li><b>经营（胜率）</b>：季度看炼化/PTA 价差、扣非与归母的差额、毛利率（Q3 同比 −4.10pct）、税金及附加、经营现金流对资本开支的覆盖</li>
+      <li><b>景气度（时点）</b>：布伦特油价、PX/PTA 月均价、行业资本开支增速、下游库存水位、301/制裁等贸易政策</li>
+      <li><b>估值（赔率）</b>：现价隐含稳态 ROE 13.6%、情景 12.9–23.0 元、每 1pct = 1.44 元</li>
+      <li><b>本案特别提醒</b>：利润里含较多非经营成分（税金减少 34.13 亿、库存收益），<b>用归母净利直接做周期均值会高估中枢</b>，应优先用扣非口径复核</li>
+    </ul>
+  </div>
+
+  <div class="danger"><b>本报告的边界</b>：① 触发条件不成立，恒力模型<b>未启动完整定价流程</b>，正文第 2/3A/4 步为零件借用，不构成模型给出目标价；② COE 9.4%、g 2% 沿用松发参数，未针对炼化行业 β 与资本结构重新估计；③ 七年均值含 2026–2028 三年预测值，不是已实现周期均值；④ 简化永续模型忽略预测期高 ROE，反解结果偏保守；⑤ 未查得公开的炼化行业稳态 ROE 基准与独立价差预测；⑥ 不预测时点、不产生交易信号。</div>
+
+  <div class="foot">
+    <b>数据标注</b>：【查得】2026 三季报财务数据（中证网/上证报/东财 10/28–11/06）、股价与 PB/PE（腾讯自选股、中国证券网 11/06）、一致预期与目标价（腾讯自选股 11/06、同花顺 F10 11/06、申万宏源机构预测汇总）、券商预测（中信建投 11/05、中金、申万、华泰、开源 4/29）、三季报点评中的价差与税金数据（东海研究、发现报告）。【推算】PB 验算、七年均值、杜邦定性拆解、全部反解与情景表（算式已在正文给出）。【假设】COE、g、稳态 ROE 情景。【未查得】行业稳态 ROE 基准、9/30 完整资产结构明细、独立炼化价差长期预测。<br>
+    分析框架：<b>恒力模型 v1.0</b>（见 `恒力模型_估值方法论.html`）。本报告为方法论演示，不构成投资建议。
+  </div>
+
+</div>
+</body>
+</html>
